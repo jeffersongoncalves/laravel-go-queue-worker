@@ -2,6 +2,10 @@
 
 # Laravel Go Queue Worker
 
+[![Release](https://img.shields.io/github/v/release/jeffersongoncalves/laravel-go-queue-worker?style=flat-square)](https://github.com/jeffersongoncalves/laravel-go-queue-worker/releases)
+[![Tests](https://img.shields.io/github/actions/workflow/status/jeffersongoncalves/laravel-go-queue-worker/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/jeffersongoncalves/laravel-go-queue-worker/actions/workflows/tests.yml)
+[![License](https://img.shields.io/github/license/jeffersongoncalves/laravel-go-queue-worker?style=flat-square)](LICENSE.md)
+
 A queue hub for [Laravel for Go](https://go.laravel.com). Apps using [laravel-queue-consumer](https://github.com/jeffersongoncalves/laravel-queue-consumer) (PHP), [laravel-go-queue-consumer](https://github.com/jeffersongoncalves/laravel-go-queue-consumer) or laravel-rust-queue-consumer POST their jobs to `POST /<prefix>/jobs` here (HTTPS, `X-Laravel-Queue-Token`). The hub checks that the app's directory sits under `QUEUE_WORKER_ALLOWED_ROOT` and is named after its slug, then queues a `RunEnvironment` job on its own queue. When that job runs, it starts the app once for the job (`php artisan queue-consumer:run ...` for a PHP app, `./<slug> queue:work hub --max-jobs=1` for a Go or Rust one), with a clean environment and a timeout, and retries on failure up to the job's tries.
 
 Go port of [jeffersongoncalves/laravel-queue-worker](https://github.com/jeffersongoncalves/laravel-queue-worker).
